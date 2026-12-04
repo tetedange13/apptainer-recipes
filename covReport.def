@@ -1,0 +1,25 @@
+Bootstrap: docker
+From: ubuntu:24.04
+
+%post
+	apt-get -y update && apt-get -y install \
+	git wget openjdk-17-jdk make xvfb
+	# Fix for special character on compilation (since commit #c8ccc25):
+	export JAVA_TOOL_OPTIONS="-Dfile.encoding=UTF-8"
+
+%environment
+	export JAVA_TOOL_OPTIONS="-Dfile.encoding=UTF-8"
+
+%test
+	echo "Version: $(xvfb-run java --version)"
+	
+%runscript
+	xvfb-run java "$@"
+
+%labels
+	Refactoring Charles VAN GOETHEM
+
+%help
+	This is a container for covReport.
+	Create the image as : `apptainer build covReport_2.sif covReport.def`
+	Run as : `apptainer exec xvfb-run java -jar /path/to/covReport.jar`
